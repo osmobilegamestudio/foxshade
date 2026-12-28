@@ -10,6 +10,7 @@ header, footer, main { padding-left: calc(env(safe-area-inset-left) + 20px); pad
 header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; background: #14262f; border-bottom: 2px solid #b98d4b; }
 .brand { display: flex; align-items: center; gap: 12px; color: #fff0d2; font: 21px/1 'Potta One', system-ui, sans-serif; text-decoration: none; }
 .brand img { border-radius: 10px; }
+header a { white-space: nowrap; }
 nav { display: flex; gap: 4px; }
 nav a { padding: 10px; color: #e8dcc4; text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: #f0c46c; }
@@ -22,13 +23,102 @@ a { color: #f0c46c; overflow-wrap: anywhere; }
 a:focus-visible { outline: 2px solid #f0c46c; outline-offset: 2px; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, monospace; color: #b9b3a4; }
 footer { padding-top: 18px; padding-bottom: calc(env(safe-area-inset-bottom) + 18px); border-top: 1px solid #2a3f49; font-size: 15px; text-align: center; }
-.home { background: #0d1a22 url(hero.webp) 80% center / cover; }
-.home header, .home footer { background: rgb(13 26 34 / 0.86); }
-.home main { max-width: none; display: flex; flex-direction: column; justify-content: center; padding-left: max(20px, 7vw); }
-.home h1 { margin: 0 0 12px; font: clamp(48px, 8vw, 104px)/1 'Reggae One', 'Potta One', system-ui, sans-serif; }
-.home h1, .home p { text-shadow: 0 2px 14px #0d1a22, 0 0 5px #0d1a22; }
-.home p { max-width: 26em; color: #fff0d2; font-size: 20px; }
-@media (orientation: portrait) {
-  .home { background-image: linear-gradient(#0d1a22f2, #0d1a22d9 40%, #0d1a2200 58%), url(hero-portrait.webp); background-position: center bottom; }
-  .home main { justify-content: flex-start; padding-top: 8vh; }
+
+/* Ana sayfa */
+.home main { max-width: none; padding: 0; }
+.home header { padding-left: max(env(safe-area-inset-left) + 20px, (100% - 1160px) / 2); padding-right: max(env(safe-area-inset-right) + 20px, (100% - 1160px) / 2); }
+.home nav { margin-right: -10px; }
+.home h2 { margin: 0 0 12px; font: clamp(29px, 4vw, 46px)/1.2 'Potta One', system-ui, sans-serif; text-wrap: balance; }
+.home h3 { margin: 0; color: #fff0d2; font: 19px/1.25 'Potta One', system-ui, sans-serif; }
+.home ul { margin: 0; padding: 0; list-style: none; }
+.home img { display: block; max-width: 100%; height: auto; }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: calc(env(safe-area-inset-left) + 20px); padding-right: calc(env(safe-area-inset-right) + 20px); }
+.home section { position: relative; padding: clamp(56px, 8vw, 104px) 0; }
+.home h2 + p { max-width: 38em; margin: 0; font-size: 18px; }
+
+.home .hero { display: flex; align-items: center; min-height: min(calc(100svh - 64px), 860px); padding: 40px 0; overflow: hidden; background: url(hero.webp) 80% center / cover; }
+.home h1 { margin: 0 0 14px; font: clamp(50px, 8.4vw, 112px)/1 'Reggae One', 'Potta One', system-ui, sans-serif; }
+.hero h1, .hero p { text-shadow: 0 2px 14px #0d1a22, 0 0 5px #0d1a22; }
+.hero p { max-width: 24em; margin: 0 0 12px; color: #fff0d2; font-size: 20px; }
+.hero .small { max-width: 27em; font-size: 17px; }
+.hero .soon { display: inline-block; max-width: none; margin: 14px 0 0; padding: 12px 24px; background: #a8242b; border: 2px solid #d9a95c; border-radius: 6px; font: 18px/1.2 'Potta One', system-ui, sans-serif; text-shadow: none; }
+/* Sayfa açılınca bir kez esen yapraklar. */
+.leaves i { position: absolute; top: -60px; left: var(--x); width: var(--s); height: var(--s); background: url(leaf.webp) center / contain no-repeat; opacity: 0; animation: leaf 4.6s var(--d) cubic-bezier(0.3, 0.2, 0.6, 0.9) both; }
+.leaves i:nth-child(1) { --x: 34%; --s: 30px; --d: 0.1s; }
+.leaves i:nth-child(2) { --x: 48%; --s: 22px; --d: 0.4s; }
+.leaves i:nth-child(3) { --x: 58%; --s: 38px; --d: 0s; }
+.leaves i:nth-child(4) { --x: 70%; --s: 26px; --d: 0.7s; }
+.leaves i:nth-child(5) { --x: 80%; --s: 34px; --d: 0.3s; }
+.leaves i:nth-child(6) { --x: 91%; --s: 24px; --d: 0.2s; }
+.leaves i:nth-child(7) { --x: 101%; --s: 40px; --d: 0.5s; }
+.leaves i:nth-child(8) { --x: 112%; --s: 28px; --d: 0.9s; }
+@keyframes leaf { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-34vw, 94vh) rotate(-520deg); } }
+
+.home .worlds { background: #5d1419; }
+.worlds ul { display: flex; gap: 14px; height: clamp(230px, 46vw, 540px); margin-top: 40px; }
+.worlds li { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 2px solid #d9a95c; border-radius: 6px; transition: flex-grow 0.35s ease-out; }
+.worlds li img { width: 100%; height: 100%; object-fit: cover; }
+.worlds h3 { position: absolute; left: 0; right: 0; bottom: 0; padding: 72px 8px 20px; background: linear-gradient(#0d1a2200, #0d1a22d9 55%); font-size: 23px; text-align: center; text-shadow: 0 1px 6px #0d1a22, 0 0 3px #0d1a22; }
+
+.bosses .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; text-align: center; }
+.home .bosses h2 { font-size: clamp(32px, 5.4vw, 64px); }
+.home .bosses p { margin: 0 auto; }
+.bosses .wrap > img { flex: none; width: clamp(54px, 9vw, 106px); }
+
+.home .gear { background: #14262f; }
+.gear ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
+.gear li img { width: 72px; height: 72px; margin-bottom: 14px; object-fit: contain; }
+.gear li p { margin: 4px 0 0; }
+
+.home .end { background: linear-gradient(#0d1a2266, #0d1a2233), url(mist.webp) center 60% / cover; text-align: center; }
+.home .end p { margin: 0 auto; color: #fff0d2; }
+.end h2, .end p { text-shadow: 0 2px 14px #0d1a22, 0 0 5px #0d1a22; }
+.button { display: inline-block; margin-top: 24px; padding: 14px 26px; background: #a8242b; border: 2px solid #d9a95c; border-radius: 6px; color: #fff0d2; font: 18px/1.2 'Potta One', system-ui, sans-serif; text-decoration: none; transition: background 0.15s; }
+.button:active { transform: translateY(1px); }
+
+@media (hover: hover) {
+  .worlds li:hover { flex-grow: 1.5; }
+  .button:hover { background: #c22f36; }
+}
+@media (max-width: 1000px) {
+  .gear ul { grid-template-columns: 1fr 1fr; }
+  .hero p, .hero .small { max-width: 18em; }
+}
+@media (max-width: 700px) {
+  .worlds ul { gap: 8px; height: 300px; }
+  .worlds h3 { padding: 56px 4px 12px; font-size: 16px; }
+  .bosses .wrap { flex-wrap: wrap; justify-content: center; gap: 28px; }
+  .bosses .wrap > div { order: 1; }
+  .gear ul { grid-template-columns: 1fr; gap: 20px; }
+  .gear li { display: flex; align-items: center; gap: 16px; }
+  .gear li img { flex: none; width: 56px; height: 56px; margin: 0; }
+}
+@media (min-width: 701px) and (max-width: 1000px) and (min-height: 700px) {
+  .home .hero { min-height: 600px; }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .home .hero { align-items: flex-start; padding-top: 32px; background: linear-gradient(#0d1a22f2, #0d1a22cc 34%, #0d1a2200 52%), url(hero-portrait.webp) center bottom / cover; }
+  .home h1 { font-size: clamp(40px, 12.8vw, 96px); }
+}
+@media (max-width: 700px) {
+  .hero p, .hero .small { max-width: 27em; }
+  .hero p { font-size: 18px; line-height: 1.5; }
+  .hero .small { font-size: 16px; }
+  .hero .soon { margin-top: 6px; padding: 10px 18px; font-size: 16px; }
+}
+@media (max-width: 360px) {
+  header { gap: 6px; }
+  .brand { gap: 8px; font-size: 18px; }
+  nav { gap: 0; }
+  nav a { padding: 10px 8px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .home .hero { padding: 16px 0; }
+  .home h1 { font-size: 56px; }
+  .hero p { margin-bottom: 8px; font-size: 17px; line-height: 1.45; }
+  .hero .soon { margin-top: 4px; padding: 10px 18px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaves { display: none; }
+  .home * { transition: none !important; }
 }
